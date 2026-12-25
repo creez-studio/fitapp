@@ -1,5 +1,5 @@
 // Keeps the app working without internet. Raise the number after every change.
-const V='rcane-1',CORE=['./','index.html','app.css','app.js','engine.js','maths.js','data.js','shaders.js','manifest.webmanifest','icon-192.png','../img/ChakraPetch-regular.ttf','../img/ChakraPetch-500.ttf','../img/ChakraPetch-600.ttf'];
+const V='rcane-2',CORE=['./','index.html','app.css','app.js','engine.js','maths.js','data.js','shaders.js','manifest.webmanifest','icon-192.png','../img/ChakraPetch-regular.ttf','../img/ChakraPetch-500.ttf','../img/ChakraPetch-600.ttf'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('rcane-')&&n!==V).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;e.respondWith(caches.open(V).then(async c=>{const hit=await c.match(e.request,{ignoreSearch:true});if(hit)return hit;const r=await fetch(e.request);if(r.ok&&u.pathname.includes('/app/'))c.put(e.request,r.clone());return r}))});
