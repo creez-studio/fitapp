@@ -2,7 +2,7 @@
 const COMMON=`#version 300 es
 precision highp float; precision highp int; precision highp sampler2DShadow;
 uniform mat4 uModel, uViewProj, uLight;
-uniform vec4 uAct[4], uFlex[4], uXray, uLimits, uParams;
+uniform vec4 uAct[4], uFlex[4], uXray, uLimits, uParams, uHair, uCloth;
 `;
 const SKIN=`
 layout(location=0) in vec3 aPos; layout(location=1) in vec3 aNormal; layout(location=2) in vec2 aUv; layout(location=3) in uvec4 aJoints; layout(location=4) in vec4 aWeights; layout(location=5) in vec3 aTint; layout(location=6) in float aGlow; layout(location=7) in uvec4 aMuscle;
@@ -14,17 +14,23 @@ vec3 swell() {
   float on = max(uAct[g >> 2][g & 3], step(aPos.z, uXray.x) * 0.35);
   return aPos + aNormal * (float(aMuscle.y) / 255.0) * uFlex[g >> 2][g & 3] * on * 0.011;
 }
+// Hair and loose clothes lag behind, hang down and never go through the floor.
+vec4 place() {
+  vec3 p = (skin() * vec4(swell(), 1.0)).xyz; float h = float(aMuscle.z) / 255.0, c = float(aMuscle.w) / 255.0; if (h + c == 0.0) return vec4(p, 1.0);
+  p += uHair.xyz * h + uCloth.xyz * c; p.xy += sin(aPos.z * 34.0 + aPos.x * 21.0 + uCloth.w * 9.0) * length(uCloth.xyz) * 0.3 * c;
+  p.z = max(p.z, uHair.w); return vec4(p, 1.0);
+}
 `;
 export const BODY_VERTEX=COMMON+SKIN+`
 out vec3 vWorld, vNormal, vTint, vRest, vRestNormal; out vec4 vLight; out vec2 vUv; out float vGlow;
-void main() { mat4 m = uModel * skin(); vec4 w = m * vec4(swell(), 1.0); vWorld = w.xyz; vNormal = normalize((m * vec4(aNormal, 0.0)).xyz);
+void main() { mat4 m = uModel * skin(); vec4 w = uModel * place(); vWorld = w.xyz; vNormal = normalize((m * vec4(aNormal, 0.0)).xyz);
   gl_Position = uViewProj * w; vLight = uLight * vec4(w.xyz + vNormal * 0.012, 1.0); vTint = pow(aTint, vec3(2.2)); vRest = aPos; vRestNormal = aNormal; vUv = aUv; vGlow = aGlow; }
 `;
-export const SHADOW_VERTEX=COMMON+SKIN+"void main() { gl_Position = uLight * (uModel * (skin() * vec4(swell(), 1.0))); }";
+export const SHADOW_VERTEX=COMMON+SKIN+"void main() { gl_Position = uLight * (uModel * place()); }";
 export const SHADOW_FRAGMENT="#version 300 es\nprecision mediump float; void main() {}";
 export const INK_VERTEX=COMMON+SKIN+`
 out float vGlow;
-void main() { mat4 m = uModel * skin(); gl_Position = uViewProj * (m * vec4(swell(), 1.0)); vec2 n = (uViewProj * (m * vec4(aNormal, 0.0))).xy; n /= max(length(n), 1e-5);
+void main() { mat4 m = uModel * skin(); gl_Position = uViewProj * (uModel * place()); vec2 n = (uViewProj * (m * vec4(aNormal, 0.0))).xy; n /= max(length(n), 1e-5);
   gl_Position.xy += n * uParams.xy * gl_Position.w; gl_Position.z += 0.0003 * gl_Position.w; vGlow = aGlow; }
 `;
 const TO_SCREEN="vec3 toScreen(vec3 c) { c = clamp(c, 0.0, 1.0); return mix(c * 12.92, 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c)); }\n";
