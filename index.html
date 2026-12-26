@@ -19,8 +19,9 @@
       <a class="button" href="app/">Install on iPhone</a>
     </div>
     <p class="note">Free, no ads, no account. For Android 8 or newer, and iPhones with iOS 16.4 or newer.</p>
+    <p class="note" id="version" hidden></p>
   </div>
-  <figure class="phone"><img src="img/me.webp" alt="The body screen: a character with the trained muscles in green, next to weight, body fat and waist" width="540" height="1174"></figure>
+  <figure class="phone"><img src="img/me.webp?2" alt="The body screen: a character with the trained muscles in green, next to weight, body fat and waist" width="540" height="1174"></figure>
 </section>
 
 <section class="people" aria-label="The characters">
@@ -61,5 +62,6 @@
 </section>
 </main>
 <footer><span>Rcane Fit by teamfourfolds</span><span>Characters: MakeHuman and Quaternius (CC0). Font: Chakra Petch (OFL).</span></footer>
+<script>fetch('version.json').then(r=>r.json()).then(v=>{const e=document.getElementById('version');e.textContent=`Newest version: ${v.name} (Android file: ${Math.round(v.bytes/1e6)} MB)`;e.hidden=false}).catch(()=>{})</script>
 </body>
 </html>
