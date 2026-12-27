@@ -1,7 +1,7 @@
 {
- "code": 7,
- "name": "1.5",
- "sha256": "4154b5707f2dc5ec4f47458110a424ee69dc5cfa531ee91c173b024b57c8b100",
- "bytes": 13951143,
- "notes": "Friends, streaks, PMOS guide, new characters, better period predictions and pop-up alarms"
+ "code": 8,
+ "name": "1.6",
+ "sha256": "decb8987b754bf6dd7bef5d78a37227ca32ab985d32ce923f9dde3b8f8c864b7",
+ "bytes": 17741675,
+ "notes": "Six robot characters"
 }
