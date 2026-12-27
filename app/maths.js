@@ -1,8 +1,8 @@
 // All the sums behind the plan. The same as in the iPhone and Android apps.
 export const goals={loseFat:['Lose fat','Eat a little less, keep your muscle',-500],buildMuscle:['Build muscle','Eat a little more, lift more',250],stayHealthy:['Stay healthy','Keep your weight, feel fitter',0]};
 export const activities={sitting:['Mostly sitting','Desk job, little exercise',1.2],light:['Lightly active','Exercise 1 to 3 days a week',1.375],active:['Active','Exercise 3 to 5 days a week',1.55],veryActive:['Very active','Exercise 6 to 7 days a week',1.725]};
-export const woman={isWoman:true,metric:true,height:168,weight:64,age:28,neck:33,chest:92,waist:72,hips:97,goal:'buildMuscle',activity:'active',person:'mira'};
-export const man={...woman,isWoman:false,height:178,weight:78,neck:38,chest:101,waist:86,hips:98,person:'arjun'};
+export const woman={isWoman:true,metric:true,height:168,weight:64,age:28,neck:33,chest:92,waist:72,hips:97,goal:'buildMuscle',activity:'active',person:'maya'};
+export const man={...woman,isWoman:false,height:178,weight:78,neck:38,chest:101,waist:86,hips:98,person:'dev'};
 export function maths(p){
   const girth=p.isWoman?p.waist+p.hips-p.neck:p.waist-p.neck,l=Math.log10;let fat=null;
   if(girth>0){const d=p.isWoman?1.29579-.35004*l(girth)+.221*l(p.height):1.0324-.19077*l(girth)+.15456*l(p.height),v=495/d-450;if(v>=2&&v<=60)fat=v}

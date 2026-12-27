@@ -1,6 +1,7 @@
 // Pop-up alarms for water, workouts and walks. The app rings by itself while it is open. While it is closed, our server wakes it with an empty push.
 import{API}from'./sync.js';
 const KEY='rcanefit-alarms',WATER=[540,660,780,900,1020,1140],ALL=[0,1,2,3,4,5,6],time=m=>`${m/60|0}:${String(m%60).padStart(2,'0')}`;
+import{known}from'./engine.js';
 export function alarms({getD,S,i,tile,go,render,open,workoutDays,act,demo,iPhone,installed,people}){
   let A={water:false,workout:false,walk:false,at:1080},busy=false,seen='',note='',later=0;try{A={...A,...JSON.parse(localStorage.getItem(KEY))}}catch{}
   const keep=()=>{if(!demo())try{localStorage.setItem(KEY,JSON.stringify(A))}catch{}},on=()=>A.water||A.workout||A.walk,
@@ -12,7 +13,7 @@ export function alarms({getD,S,i,tile,go,render,open,workoutDays,act,demo,iPhone
     const x=await fetch(API+'/push',{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify({endpoint:s.endpoint,tz:Intl.DateTimeFormat().resolvedOptions().timeZone,plan:p.map(({at,days})=>({at,days}))})});if(!x.ok)throw Error('push');if(!p.length)await s.unsubscribe();return true}
   const words=k=>{const n=getD().water?.[S.today()]??0;return k==='water'?['Time for some water',`${n} of 8 glasses today`,'I drank a glass']:k==='walk'?['Time for a walk','10 minutes keep your streak alive','Start walk']:['Time for your workout','Your body will thank you','Start workout']};
   /** The full screen pop-up. */
-  function show(k){if(!getD().setUp||S.screen==='timer'||!['water','walk','workout'].includes(k))return;const e=document.getElementById('alarm'),[t,s,b]=words(k),p=getD().profile.person;e.innerHTML=`<div role="alertdialog" aria-modal="true" aria-label="${t}"><span class="ring">${i(k==='water'?'drop':k==='walk'?'walk':'gym')}</span><img src="models/${people[p]?p:'mira'}_face.png" alt=""><h1>${t}</h1><p>${s}</p><button class="go" data-a="alarmDo:${k}">${b}</button><button class="go plain" data-a="alarmLater:${k}">In 10 minutes</button><button class="lnk" data-a="alarmSkip">Skip</button></div>`;e.hidden=false;navigator.vibrate?.([200,120,200])}
+  function show(k){if(!getD().setUp||S.screen==='timer'||!['water','walk','workout'].includes(k))return;const e=document.getElementById('alarm'),[t,s,b]=words(k),p=getD().profile.person;e.innerHTML=`<div role="alertdialog" aria-modal="true" aria-label="${t}"><span class="ring">${i(k==='water'?'drop':k==='walk'?'walk':'gym')}</span><img src="models/${known(p)}_face.png" alt=""><h1>${t}</h1><p>${s}</p><button class="go" data-a="alarmDo:${k}">${b}</button><button class="go plain" data-a="alarmLater:${k}">In 10 minutes</button><button class="lnk" data-a="alarmSkip">Skip</button></div>`;e.hidden=false;navigator.vibrate?.([200,120,200])}
   const hide=()=>{document.getElementById('alarm').hidden=true},check=()=>{if(document.hidden||demo())return;const d=new Date,m=d.getHours()*60+d.getMinutes(),w=(d.getDay()+6)%7;for(const p of plan())if(p.days.includes(w)&&p.at.includes(m)){const id=p.kind+S.today()+m;if(seen!==id){seen=id;show(p.kind)}}};
   setInterval(check,15000);navigator.serviceWorker?.addEventListener('message',e=>{if(e.data?.alarm)show(e.data.alarm)});
   const fromLink=()=>{const m=location.hash.match(/^#alarm=(\w+)$/);if(m){history.replaceState(null,'',location.pathname);show(m[1])}};

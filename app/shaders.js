@@ -6,7 +6,7 @@ uniform vec4 uAct[4], uFlex[4], uXray, uLimits, uParams, uHair, uCloth;
 `;
 const SKIN=`
 layout(location=0) in vec3 aPos; layout(location=1) in vec3 aNormal; layout(location=2) in vec2 aUv; layout(location=3) in uvec4 aJoints; layout(location=4) in vec4 aWeights; layout(location=5) in vec3 aTint; layout(location=6) in float aGlow; layout(location=7) in uvec4 aMuscle;
-layout(std140) uniform Bones { mat4 bones[64]; };
+layout(std140) uniform Bones { mat4 bones[128]; };
 mat4 skin() { vec4 w = aWeights / max(dot(aWeights, vec4(1.0)), 1e-4); return bones[aJoints.x] * w.x + bones[aJoints.y] * w.y + bones[aJoints.z] * w.z + bones[aJoints.w] * w.w; }
 // Working muscles swell a little, so they really move.
 vec3 swell() {
