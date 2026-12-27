@@ -1,7 +1,7 @@
 {
- "code": 8,
- "name": "1.6",
- "sha256": "decb8987b754bf6dd7bef5d78a37227ca32ab985d32ce923f9dde3b8f8c864b7",
- "bytes": 17741675,
- "notes": "Six robot characters"
+ "code": 9,
+ "name": "1.7",
+ "sha256": "ed99f72dd01ed62f14d3836b584941d82b8768f42d3071b6f38e8a5ede14ebbb",
+ "bytes": 16472170,
+ "notes": "New character Maya, natural movements, rest scene"
 }
