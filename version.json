@@ -1,7 +1,7 @@
 {
- "code": 9,
- "name": "1.7",
- "sha256": "ed99f72dd01ed62f14d3836b584941d82b8768f42d3071b6f38e8a5ede14ebbb",
- "bytes": 16472170,
- "notes": "New character Maya, natural movements, rest scene"
+ "code": 10,
+ "name": "1.7.1",
+ "sha256": "409df3bb1277fa56014d24308fa9d725a5e9f9c5e054cec36456128b2277c8b6",
+ "bytes": 16476322,
+ "notes": "Maya has her finished face"
 }
