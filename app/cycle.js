@@ -3,18 +3,39 @@
 export const dayOf=t=>{const d=new Date(t);return Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)},dateOf=n=>{const d=new Date(n*864e5);return new Date(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate(),12)},weekday=n=>((n+3)%7+7)%7,week=n=>n-weekday(n);
 export const noCycle={periods:[],logs:[],tests:[],usualCycle:28,usualPeriod:5,hidesFertile:false,isReady:false};
 const half=x=>Math.floor(x/2),median=v=>{const s=[...v].sort((a,b)=>a-b),n=s.length;return n%2?s[half(n)]:half(s[n/2-1]+s[n/2]+1)},gaps=v=>v.slice(1).map((x,k)=>x-v[k]),ok=l=>l>=15&&l<=90,avg=v=>v.reduce((a,b)=>a+b,0)/v.length;
+/** Learns the length of the next cycle from her own dates (Bayesian average). It starts at her usual length and trusts recent cycles more.
+ *  A gap about two or three times as long as normal, or with a month she does not remember, most likely hides a period, so it is shared out. */
+export function learn(d,starts){
+  const all=gaps(starts).map((x,k)=>[x,(d.unknown??[]).some(u=>u>starts[k]&&u<starts[k+1])]).filter(([x])=>ok(x)).slice(-12),short=all.map(a=>a[0]).filter(x=>x<=45),base=short.length?median(short):all.length>=2&&!all.some(a=>a[1])?median(all.map(a=>a[0])):d.usualCycle;const start=all.length>=2?.35:1;let W=start,S=start*d.usualCycle,hidden=0;
+  const l=all.map(([x,u],k)=>{const n=Math.round(x/base),cut=n>=2&&x/n>=18&&x>1.6*base&&(u||!d.pmos);if(cut)hidden++;return[cut?x/n:x,.8**(all.length-1-k)*(cut?.5:1)]});for(const[x,w]of l){W+=w;S+=w*x}
+  const mean=S/W;let V=start*9;for(const[x,w]of l)V+=w*(x-mean)**2;const sd=Math.sqrt(V/W*(1+1/W));return{mean,sd,typical:Math.round(mean),spread:Math.min(10,Math.max(2,Math.round(1.28*sd))),learned:all.length-hidden,hidden}}
+/** The normal curve, so every app gives the same chances. */
+const curve=x=>{const t=1/(1+.2316419*Math.abs(x)),p=Math.exp(-x*x/2)*.3989422804*t*(.31938153+t*(-.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));return x>0?1-p:p};
+/** Puts the dates she remembers from the last months into her data. months: [{from,to,day}], day is a day number, null (nothing chosen) or -1 (she does not remember). */
+export function setPast(d,months,today){
+  for(const m of months){const i=d.periods.findIndex(p=>p.start>=m.from&&p.start<=m.to);d.unknown=(d.unknown??[]).filter(u=>u<m.from||u>m.to);if(m.day==null)continue;if(m.day<0){if(i<0)d.unknown.push(m.from+14);continue}
+    const len=i>=0&&d.periods[i].end!=null?d.periods[i].end-d.periods[i].start:d.usualPeriod-1,p={start:m.day,end:today-m.day>len?m.day+len:null};if(i>=0)d.periods[i]=p;else d.periods.push(p)}
+  d.unknown.sort((a,b)=>a-b);d.periods.sort((a,b)=>a.start-b.start);d.periods=d.periods.filter((p,k,a)=>!k||p.start-a[k-1].start>=10)}
 export class CycleMath{
-  constructor(d,today){Object.assign(this,{d,today});this.starts=d.periods.map(p=>p.start);this.lengths=gaps(this.starts).filter(ok);const r=this.recent=this.lengths.slice(-6);this.typical=r.length?median(r):d.usualCycle;this.spread=r.length<2?4:Math.min(7,Math.max(2,half(Math.max(...r)-Math.min(...r)+1)));
+  constructor(d,today){Object.assign(this,{d,today});this.starts=d.periods.map(p=>p.start);this.lengths=gaps(this.starts).filter(ok);this.recent=this.lengths.slice(-6);Object.assign(this,learn(d,this.starts));
     const p=d.periods.filter(p=>p.end!=null).map(p=>p.end-p.start+1).slice(-6);this.periodLength=p.length?median(p):d.usualPeriod;this.last=this.starts.findLast(s=>s<=today)??null;this.cycleDay=this.last==null?null:today-this.last+1;this.expected=this.last!=null&&today-this.last<90?this.last+this.typical:null;this.lateBy=this.expected!=null&&today>this.expected+this.spread?today-this.expected:0}
   end(p){return p.end??Math.min(p.start+this.periodLength-1,p.start+9)}
   isBleeding(n){return this.d.periods.some(p=>n>=p.start&&n<=this.end(p))}
   coming(n){return this.expected==null?[]:Array.from({length:n},(_,i)=>{const m=this.expected+i*this.typical,s=Math.min(10,this.spread+i);return{from:m-s,middle:m,to:m+s}})}
+  /** Chances in percent: that it starts today, in the next 7 days, and that it comes more than a week late. Null when nothing can be said. */
+  get chance(){if(this.expected==null)return null;const t=this.today-this.last,F=x=>curve((x-this.mean)/this.sd),left=1-F(t-.5);if(left<.02)return null;const pc=v=>Math.max(0,Math.min(99,Math.round(v/left*100)));return{today:pc(F(t+.5)-F(t-.5)),week:pc(F(t+6.5)-F(t-.5)),late:Math.max(1,pc(1-Math.max(F(t-.5),F(this.typical+7.5))))}}
+  /** 0 a first guess, 1 fair, 2 good. */
+  get sure(){return this.learned>=4&&this.spread<=4?2:this.learned>=2?1:0}
+  /** Mood for the next 7 days, from the same days of her past cycles. Null for a day without at least two notes from two cycles. */
+  get moodAhead(){
+    const at=(day,s,next,bleeds)=>bleeds?day-s:-(next-day),past=[];for(const l of this.d.logs){if(l.mood==null)continue;const c=this.cycle(l.day);if(!c?.real||c.next-c.start>90)continue;const b=this.isBleeding(l.day);past.push([b,at(l.day,c.start,c.next,b),l.mood,c.start])}
+    return Array.from({length:7},(_,k)=>{const n=this.today+k,c=this.cycle(n);if(!c||this.expected==null)return null;const s=this.stage(n);if(s==null||s==='late')return null;const b=s==='period',x=at(n,c.start,c.next,b),near=past.filter(p=>p[0]===b&&Math.abs(p[1]-x)<=(b?1:2));return near.length>=2&&new Set(near.map(p=>p[3])).size>=2?Math.round(avg(near.map(p=>p[2]))*10)/10:null})}
   cycle(n){const i=this.starts.findLastIndex(s=>s<=n);if(i<0)return null;if(i+1<this.starts.length)return{start:this.starts[i],next:this.starts[i+1],real:true};let a=this.starts[i];while(n>=a+this.typical&&n>this.today)a+=this.typical;return{start:a,next:a+this.typical,real:false}}
   /** A positive ovulation test beats the calendar. */
   ovulation(c){const t=this.d.tests.findLast(t=>t.kind==='ovulation'&&t.result==='positive'&&t.day>=c.start+5&&t.day<c.next);return t?t.day+1:c.next-14}
   stage(n){const c=this.cycle(n);if(!c||(n-c.start>=90&&!c.real))return null;if(this.isBleeding(n)||(n>this.today&&n-c.start<this.periodLength&&c.start>this.today))return'period';if(n>=c.next||(!c.real&&c.start<=this.today&&!this.starts.includes(c.start)))return'late';const o=this.ovulation(c);if(!this.d.hidesFertile){if(n>=o-1&&n<=o+1)return'ovulation';if(n>=o-5&&n<o-1)return'fertile'}return n<o?'follicular':n>=c.next-7?'premenstrual':'luteal'}
   get fertile(){if(this.d.hidesFertile||this.last==null||this.expected==null)return null;let o=this.ovulation({start:this.last,next:this.expected});if(o+1<this.today)o=this.expected+this.typical-14;return[o-5,o+1]}
-  get flags(){const f=[],{d,today:t,recent:r}=this;if(r.filter(x=>x<21).length>=2)f.push('short');if(r.filter(x=>x>35).length>=2)f.push('long');if(d.periods.slice(-3).some(p=>p.end!=null&&p.end-p.start+1>7))f.push('longPeriod');if(this.last!=null&&t-this.last>=90&&!d.hidesFertile)f.push('missed');const near=d.logs.filter(l=>l.day>t-90&&l.day<=t);if(near.filter(l=>l.flow>0&&!d.periods.some(p=>l.day>=p.start-1&&l.day<=this.end(p)+1)).length>=2)f.push('between');if(near.filter(l=>l.pain===3).length>=2)f.push('pain');if(this.lowMoodCycles>=2)f.push('mood');return f}
+  get flags(){const f=[],{d,today:t,recent:r}=this;if(r.filter(x=>x<21).length>=2)f.push('short');if(gaps(this.starts).filter((x,k)=>ok(x)&&!(d.unknown??[]).some(u=>u>this.starts[k]&&u<this.starts[k+1])).slice(-6).filter(x=>x>35).length>=2)f.push('long');if(d.periods.slice(-3).some(p=>p.end!=null&&p.end-p.start+1>7))f.push('longPeriod');if(this.last!=null&&t-this.last>=90&&!d.hidesFertile)f.push('missed');const near=d.logs.filter(l=>l.day>t-90&&l.day<=t);if(near.filter(l=>l.flow>0&&!d.periods.some(p=>l.day>=p.start-1&&l.day<=this.end(p)+1)).length>=2)f.push('between');if(near.filter(l=>l.pain===3).length>=2)f.push('pain');if(this.lowMoodCycles>=2)f.push('mood');return f}
   /** Finished cycles where mood was clearly lower in the week before the period. */
   get lowMoodCycles(){return this.starts.slice(1).filter((b,k)=>{const a=this.starts[k];if(!ok(b-a))return false;const m=this.d.logs.filter(l=>l.day>=a&&l.day<b&&l.mood!=null&&!this.isBleeding(l.day)),pre=m.filter(l=>l.day>=b-7).map(l=>l.mood),rest=m.filter(l=>l.day<b-7).map(l=>l.mood);return pre.length>=2&&rest.length>=2&&avg(rest)-avg(pre)>=1}).length}
   /** Things logged clearly more often before or during a period. Needs two finished cycles. */

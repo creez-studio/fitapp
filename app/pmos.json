@@ -1,0 +1,394 @@
+{
+ "title": "PMOS (PCOS, PCOD)",
+ "short": "What it is, food, exercise and when to see a doctor",
+ "intro": "PMOS is a common hormone condition. It can change your periods, skin, hair, weight and mood. About 1 in 8 women have it, and many do not know. It is not your fault.",
+ "names": [
+  [
+   "PMOS",
+   "The new name since May 2026: polyendocrine metabolic ovarian syndrome."
+  ],
+  [
+   "PCOS",
+   "The older name for the same condition. Doctors changed it because you can have it without any cysts."
+  ],
+  [
+   "PCOD",
+   "An older word that is still common in India. Some websites call it a separate, milder illness. The WHO and the NHS describe one condition, so ask your doctor what it means for you."
+  ]
+ ],
+ "signs": [
+  "Periods that are irregular, far apart or missing",
+  "More hair on the face or body, or thinner hair on the head",
+  "Oily skin or acne",
+  "Gaining weight easily, or finding it hard to lose",
+  "Dark, thick skin on the neck or under the arms",
+  "Feeling tired, low or worried",
+  "Difficulty getting pregnant"
+ ],
+ "signsNote": "Many other things can cause these. Only a doctor can tell, with questions, blood tests and sometimes a scan. This app cannot tell you if you have it.",
+ "doctor": [
+  "You missed 3 periods in a row",
+  "Your periods last longer than 7 days, or are very heavy",
+  "You bleed between periods or after sex",
+  "You think you may have PMOS, or the signs bother you",
+  "You feel low or worried on most days",
+  "You want to get pregnant, or might be pregnant"
+ ],
+ "check": "If you have PMOS, ask for regular checks of blood sugar, blood pressure and cholesterol.",
+ "food": [
+  [
+   "Fill half your plate with vegetables",
+   "Fibre slows down sugar, so your energy stays steady."
+  ],
+  [
+   "Choose slow carbs",
+   "Brown rice, oats, millets, dal, beans and wholegrain roti instead of white bread and sweets."
+  ],
+  [
+   "Add protein to every meal",
+   "Eggs, fish, chicken, dal, paneer or tofu keep you full for longer."
+  ],
+  [
+   "Pick good fats",
+   "Nuts, seeds, olive oil and fish, like in Mediterranean food."
+  ],
+  [
+   "Drink water first",
+   "Keep sweet drinks, juice and sweets for now and then."
+  ],
+  [
+   "Eat regular meals",
+   "Skipping meals can make you very hungry later."
+  ]
+ ],
+ "foodNote": "No single diet is proven to be the best for PMOS. Slow carbs and Mediterranean-style food have the most promising results, but the studies are small. Strict diets such as keto are not advised for long. Choose food you enjoy and can keep eating.",
+ "move": [
+  [
+   "Move 150 to 300 minutes a week",
+   "Brisk walks count. So do short parts of the day."
+  ],
+  [
+   "Train your muscles 2 days a week",
+   "Muscles use sugar from your blood. Your week plan here already does this."
+  ],
+  [
+   "Sit less",
+   "Stand up and walk a little every hour."
+  ]
+ ],
+ "moveNote": "Exercise helps even when your weight stays the same.",
+ "care": [
+  [
+   "Sleep",
+   "Try to sleep and wake at the same time. Tell your doctor if you snore loudly or wake up tired."
+  ],
+  [
+   "Feelings",
+   "Low mood and worry are common with PMOS. Talking to someone helps. You can log how you feel in the daily check-in."
+  ],
+  [
+   "Medicine",
+   "Doctors can help with periods, skin, hair and getting pregnant. Never stop a medicine by yourself."
+  ],
+  [
+   "Supplements",
+   "Inositol and others are still being studied. Ask your doctor first, above all if you take medicine or want to get pregnant."
+  ]
+ ],
+ "have": "I have PMOS",
+ "haveText": "Adds one small tip a day to your Cycle page and turns on steady-energy meals.",
+ "guess": "With PMOS, cycles can change a lot, so these dates are only a guess.",
+ "daily": [
+  "Walk for 10 minutes after a meal. It helps your blood sugar.",
+  "Add one more vegetable to your next meal.",
+  "Swap one sweet drink for water today.",
+  "Two strength days a week help your body use sugar better.",
+  "Try to go to bed at the same time tonight.",
+  "Eat some protein with breakfast to stay full for longer.",
+  "Be kind to yourself. Small steps count more than perfect days."
+ ],
+ "steady": {
+  "title": "Steady-energy meals",
+  "text": "Slow carbs, more fibre and protein. Good for anyone, and often advised with PMOS."
+ },
+ "sources": [
+  [
+   "NHS: PMOS",
+   "https://www.nhs.uk/conditions/polyendocrine-metabolic-ovarian-syndrome-pmos/",
+   "What it is, signs, checks. Reviewed June 2026"
+  ],
+  [
+   "World Health Organization",
+   "https://www.who.int/news-room/fact-sheets/detail/polycystic-ovary-syndrome",
+   "Facts and health risks. 2026"
+  ],
+  [
+   "Endocrine Society",
+   "https://www.endocrine.org/news-and-advocacy/news-room/2026/pcos-name-change",
+   "The new name. May 2026"
+  ],
+  [
+   "International guideline",
+   "https://academic.oup.com/jcem/article/108/10/2447/7242360",
+   "Care and exercise amounts. 2023"
+  ],
+  [
+   "Diet and glucose review",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC11698792/",
+   "Slow carbs and other diets. 2025"
+  ],
+  [
+   "NHS: missed periods",
+   "https://www.nhs.uk/symptoms/missed-or-late-periods/",
+   "When to see a doctor"
+  ]
+ ],
+ "meals": {
+  "other": {
+   "b": [
+    [
+     "Breakfast",
+     "Vegetable omelette, wholegrain toast",
+     0.21,
+     "Eggs, Tomatoes, Spinach, Wholegrain bread"
+    ],
+    [
+     "Breakfast",
+     "Oats with seeds and berries, a boiled egg",
+     0.21,
+     "Rolled oats, Seeds, Berries, Eggs"
+    ],
+    [
+     "Breakfast",
+     "Moong dal chilla with an egg",
+     0.21,
+     "Moong dal, Onions, Eggs"
+    ]
+   ],
+   "l": [
+    [
+     "Lunch",
+     "Grilled chicken, lentils, big salad",
+     0.31,
+     "{halal}chicken, Lentils, Salad leaves"
+    ],
+    [
+     "Lunch",
+     "Dal, brown rice, two vegetables",
+     0.31,
+     "Dal, Brown rice, Mixed vegetables"
+    ],
+    [
+     "Lunch",
+     "Tuna and chickpea salad",
+     0.31,
+     "Tuna, Chickpeas, Cucumber"
+    ]
+   ],
+   "d": [
+    [
+     "Dinner",
+     "Baked fish, beans, greens",
+     0.33,
+     "Fish, Green beans, Greens"
+    ],
+    [
+     "Dinner",
+     "Chicken curry, millet roti, salad",
+     0.33,
+     "{halal}chicken, Millet flour, Salad leaves"
+    ],
+    [
+     "Dinner",
+     "Prawn and vegetable stir-fry, brown rice",
+     0.33,
+     "Prawns, Mixed vegetables, Brown rice"
+    ]
+   ],
+   "s": [
+    [
+     "Snacks",
+     "Apple and almonds",
+     0.15,
+     "Apples, Almonds"
+    ],
+    [
+     "Snacks",
+     "Hummus and carrots",
+     0.15,
+     "Hummus, Carrots"
+    ],
+    [
+     "Snacks",
+     "Boiled egg and an orange",
+     0.15,
+     "Eggs, Oranges"
+    ]
+   ]
+  },
+  "vegetarian": {
+   "b": [
+    [
+     "Breakfast",
+     "Vegetable omelette, wholegrain toast",
+     0.21,
+     "Eggs, Tomatoes, Spinach, Wholegrain bread"
+    ],
+    [
+     "Breakfast",
+     "Oats with seeds, berries and yoghurt",
+     0.21,
+     "Rolled oats, Seeds, Berries, Yoghurt"
+    ],
+    [
+     "Breakfast",
+     "Moong dal chilla with yoghurt",
+     0.21,
+     "Moong dal, Onions, Yoghurt"
+    ]
+   ],
+   "l": [
+    [
+     "Lunch",
+     "Rajma, brown rice, salad",
+     0.31,
+     "Kidney beans, Brown rice, Salad leaves"
+    ],
+    [
+     "Lunch",
+     "Lentil soup, wholegrain bread",
+     0.31,
+     "Lentils, Carrots, Wholegrain bread"
+    ],
+    [
+     "Lunch",
+     "Paneer and chickpea salad",
+     0.31,
+     "Paneer, Chickpeas, Cucumber"
+    ]
+   ],
+   "d": [
+    [
+     "Dinner",
+     "Palak paneer, millet roti",
+     0.33,
+     "Paneer, Spinach, Millet flour"
+    ],
+    [
+     "Dinner",
+     "Tofu and vegetable stir-fry, brown rice",
+     0.33,
+     "Tofu, Mixed vegetables, Brown rice"
+    ],
+    [
+     "Dinner",
+     "Dal, two vegetables, wholegrain roti",
+     0.33,
+     "Dal, Mixed vegetables, Wholegrain flour"
+    ]
+   ],
+   "s": [
+    [
+     "Snacks",
+     "Yoghurt, berries and seeds",
+     0.15,
+     "Yoghurt, Berries, Seeds"
+    ],
+    [
+     "Snacks",
+     "Apple and almonds",
+     0.15,
+     "Apples, Almonds"
+    ],
+    [
+     "Snacks",
+     "Roasted chickpeas",
+     0.15,
+     "Chickpeas"
+    ]
+   ]
+  },
+  "vegan": {
+   "b": [
+    [
+     "Breakfast",
+     "Tofu scramble, wholegrain toast",
+     0.21,
+     "Tofu, Tomatoes, Spinach, Wholegrain bread"
+    ],
+    [
+     "Breakfast",
+     "Oats with seeds, berries and soy milk",
+     0.21,
+     "Rolled oats, Seeds, Berries, Soy milk"
+    ],
+    [
+     "Breakfast",
+     "Moong dal chilla with chutney",
+     0.21,
+     "Moong dal, Onions, Mint"
+    ]
+   ],
+   "l": [
+    [
+     "Lunch",
+     "Rajma, brown rice, salad",
+     0.31,
+     "Kidney beans, Brown rice, Salad leaves"
+    ],
+    [
+     "Lunch",
+     "Lentil soup, wholegrain bread",
+     0.31,
+     "Lentils, Carrots, Wholegrain bread"
+    ],
+    [
+     "Lunch",
+     "Tofu and chickpea salad",
+     0.31,
+     "Tofu, Chickpeas, Cucumber"
+    ]
+   ],
+   "d": [
+    [
+     "Dinner",
+     "Spinach and tofu curry, millet roti",
+     0.33,
+     "Tofu, Spinach, Millet flour"
+    ],
+    [
+     "Dinner",
+     "Tofu and vegetable stir-fry, brown rice",
+     0.33,
+     "Tofu, Mixed vegetables, Brown rice"
+    ],
+    [
+     "Dinner",
+     "Dal, two vegetables, wholegrain roti",
+     0.33,
+     "Dal, Mixed vegetables, Wholegrain flour"
+    ]
+   ],
+   "s": [
+    [
+     "Snacks",
+     "Soy yoghurt, berries and seeds",
+     0.15,
+     "Soy yoghurt, Berries, Seeds"
+    ],
+    [
+     "Snacks",
+     "Apple and almonds",
+     0.15,
+     "Apples, Almonds"
+    ],
+    [
+     "Snacks",
+     "Roasted chickpeas",
+     0.15,
+     "Chickpeas"
+    ]
+   ]
+  }
+ }
+}
