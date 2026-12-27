@@ -35,7 +35,7 @@
 ["Hormonal birth control","Pills, implants and some coils stop or change ovulation, so fertile days cannot be worked out."]],
 "doctor":["Your cycles are often shorter than 21 days or longer than 35 days","No period for 3 months and you are not pregnant","Bleeding lasts more than 7 days, or you soak a pad or tampon every hour or two","Bleeding between periods, after sex or after menopause","Pain or mood changes stop you doing normal things","You think you may be pregnant, or a test is positive"],
 "flags":{
-"short":"At least two of your last cycles were shorter than 21 days.",
+"short":"Your period came after less than 21 days at least twice.",
 "long":"At least two of your last cycles were longer than 35 days.",
 "longPeriod":"One of your last periods lasted more than 7 days.",
 "missed":"It has been 90 days or more since your last period.",
