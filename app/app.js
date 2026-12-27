@@ -41,7 +41,7 @@ const ruler=(k,l)=>`<canvas class="ruler" data-r="${k}" role="slider" tabindex="
 // The address of the signed shortcut. Empty until it exists; the app then offers typing instead.
 const SHORTCUT='../health.html';
 // New versions. The browser downloads them by itself; this shows it and lets the user switch at once.
-const VERSION='1.7',U={note:'',ready:false,busy:false,reg:null};
+const VERSION='1.7.1',U={note:'',ready:false,busy:false,reg:null};
 const updateCard=()=>`<div class="card part"><div class="row">${i('down')}<div class="f"><span style="font-size:17px">Version ${VERSION}</span><br><span class="s" role="status">${U.ready?'A new version is ready':U.note||'New versions download by themselves'}</span></div></div>${U.ready?go('Update now','updateNow'):`<button class="go plain" data-a="checkUpdate" ${U.busy?'disabled':''}>Check for updates</button>`}</div>`;
 // Running a shortcut that is not there gives an error, so the button only shows once the shortcut was added.
 const added=()=>{try{return localStorage.getItem('rcanefit-shortcut')==='1'}catch{return false}},setAdded=v=>{try{v?localStorage.setItem('rcanefit-shortcut','1'):localStorage.removeItem('rcanefit-shortcut')}catch{}};
